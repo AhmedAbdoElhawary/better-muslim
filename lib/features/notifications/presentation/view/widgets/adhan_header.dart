@@ -5,18 +5,17 @@ import 'package:better_muslim/core/prayer_times/prayer_times_providers.dart';
 import 'package:better_muslim/core/resources/dimensions_manager.dart';
 import 'package:better_muslim/core/resources/font_manager.dart';
 import 'package:better_muslim/core/resources/strings_manager.dart';
+import 'package:better_muslim/core/resources/theme_manager.dart';
 import 'package:better_muslim/core/settings/settings.dart';
 import 'package:better_muslim/core/widgets/adaptive/padding/adaptive_padding.dart';
 import 'package:better_muslim/core/widgets/adaptive/text/adaptive_text.dart';
-import 'package:better_muslim/features/notifications/presentation/view/adhan_colors.dart';
-import 'package:better_muslim/features/notifications/presentation/view/widgets/adhan_progress.dart';
-import 'package:better_muslim/features/notifications/presentation/view/widgets/adhan_tint.dart';
+import 'package:better_muslim/features/notifications/presentation/view/widgets/adhan_sky.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// the star, "ADHAN · {city}", the prayer's names, its time and the progress (4.03)
+/// the star, "ADHAN · {city}", the prayer's names and its time (4.03)
 class AdhanHeader extends ConsumerWidget {
   const AdhanHeader({required this.prayer, required this.day, super.key});
 
@@ -36,6 +35,8 @@ class AdhanHeader extends ConsumerWidget {
     final digits = ref.watch(
       settingsProvider.select((settings) => settings.value?.digits ?? Digits.eastern),
     );
+    final text = adhanText(prayer);
+    final muted = adhanMuted(prayer);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -43,21 +44,18 @@ class AdhanHeader extends ConsumerWidget {
           'assets/brand/star_8point.svg',
           width: SizeManager.adhanStar.r,
           height: SizeManager.adhanStar.r,
-          colorFilter: const ColorFilter.mode(AdhanColors.cream, BlendMode.srcIn),
+          colorFilter: ColorFilter.mode(context.getColor(muted), BlendMode.srcIn),
         ),
         const RSizedBox.vertical(SpaceManager.adhanHeaderGap),
-        AdhanTint(
-          AdhanColors.cream,
-          child: TopPadding(
-            padding: SpaceManager.adhanNameTop,
-            child: RegularText(
-              StringsManager.adhanHeader,
-              args: {'city': city.toUpperCase()},
-              fontSize: FontSizeManager.label,
-              letterSpacing: LetterSpacingManager.adhanHeader,
-              color: null,
-              textAlign: TextAlign.center,
-            ),
+        TopPadding(
+          padding: SpaceManager.adhanNameTop,
+          child: RegularText(
+            StringsManager.adhanHeader,
+            args: {'city': city.toUpperCase()},
+            fontSize: FontSizeManager.label,
+            letterSpacing: LetterSpacingManager.adhanHeader,
+            color: muted,
+            textAlign: TextAlign.center,
           ),
         ),
         const RSizedBox.vertical(SpaceManager.adhanHeaderGap),
@@ -66,7 +64,7 @@ class AdhanHeader extends ConsumerWidget {
           font: FontEnum.display,
           fontSize: FontSizeManager.adhanAr,
           height: LineHeightManager.adhanAr,
-          color: null,
+          color: text,
           textAlign: TextAlign.center,
         ),
 
@@ -78,29 +76,20 @@ class AdhanHeader extends ConsumerWidget {
             font: FontEnum.display,
             fontSize: FontSizeManager.adhanTitle,
             height: LineHeightManager.adhanTitle,
-            color: null,
+            color: text,
             textAlign: TextAlign.center,
           ),
         ],
-        const RSizedBox.vertical(SpaceManager.adhanHeaderGap),
-        AdhanTint(
-          AdhanColors.cream,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (time != null)
-                RegularText(
-                  context.formatTime(time, digits),
-                  translate: false,
-                  fontSize: FontSizeManager.title,
-                  color: null,
-                  tabularFigures: true,
-                ),
-              const RSizedBox.vertical(SpaceManager.adhanHeaderGap),
-              const TopPadding(padding: SpaceManager.adhanProgressTop, child: AdhanProgress()),
-            ],
+        if (time != null) ...[
+          const RSizedBox.vertical(SpaceManager.adhanHeaderGap),
+          RegularText(
+            context.formatTime(time, digits),
+            translate: false,
+            fontSize: FontSizeManager.title,
+            color: muted,
+            tabularFigures: true,
           ),
-        ),
+        ],
       ],
     );
   }
