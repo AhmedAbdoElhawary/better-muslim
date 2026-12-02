@@ -35,9 +35,8 @@ From the spec to the code:
 | `ICON outline/x`, `ICON ui/x` | `BmIcon(BmIconName.x)`, `BmIcon.ui(BmUiIcon.x)` |
 | animation, haptic | `BmMotion` + `MOTION.md`, `BmHaptics` |
 
-- The always-dark adhan screen may use literal colors: add that one file to the allow list at the
-  top of `test/architecture_test.dart`. The widgets and the live countdown take the theme's colors
-  from the surface data.
+- The adhan screen follows the theme like Home, no literal colors. The widgets and the live
+  countdown take the theme's colors from the surface data.
 - Text scale is clamped at 2.0 in `App`. Above 1.4 the countdown and prayer rows stack.
 - Living Sky follows `BmSkyState`. The design scenario shows the theme's base sky.
 - Quran mockups use Amiri Quran. Production needs KFGQPC Hafs + QCF V2 (licensed separately).
@@ -84,6 +83,10 @@ From the spec to the code:
     on Android, one notification for the prayer with Mark prayed and Add to qada, the countdown set
     by "Reminder before each prayer", azkar replacing each other. **Built, the numbers and the sound
     wait for a run on my phone.**
+15. Adhan and onboarding edits (2026-12-02): the adhan screen in the theme's sky and colors, the sun
+    in the middle with the progress under it, the screen on coming back while an adhan plays, the
+    app icon on the media notifications, a minus on the Android countdown, the welcome's stars on
+    every sky. **Built, waiting for my review.**
 
 ## Run
 
