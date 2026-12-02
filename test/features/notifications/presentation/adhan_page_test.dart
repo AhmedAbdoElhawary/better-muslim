@@ -5,6 +5,7 @@ import 'package:better_muslim/core/router/app_router.dart';
 import 'package:better_muslim/features/notifications/data/adhan_player.dart';
 import 'package:better_muslim/features/notifications/presentation/providers/adhan_providers.dart';
 import 'package:better_muslim/features/notifications/presentation/view/adhan_page.dart';
+import 'package:better_muslim/features/notifications/presentation/view/widgets/adhan_sun.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -68,6 +69,18 @@ void main() {
     ]) {
       expect(find.text(text), findsOneWidget, reason: text);
     }
+    await unmount(tester);
+  });
+
+  testWidgets('no text sits on the sun, the progress is under it', (tester) async {
+    await openAdhan(tester);
+
+    final sun = tester.getRect(find.byType(AdhanSun));
+    for (final text in tester.widgetList<RichText>(find.byType(RichText))) {
+      final rect = tester.getRect(find.byWidget(text));
+      expect(rect.overlaps(sun), isFalse, reason: text.text.toPlainText());
+    }
+    expect(tester.getTopLeft(find.text('0:42')).dy, greaterThanOrEqualTo(sun.bottom));
     await unmount(tester);
   });
 
