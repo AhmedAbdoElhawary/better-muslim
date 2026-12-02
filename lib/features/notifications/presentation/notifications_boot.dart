@@ -111,6 +111,9 @@ class _NotificationsBootState extends ConsumerState<NotificationsBoot> {
   /// one apply at a time, two at once would cancel each other's notifications
   Future<void> _running = Future.value();
 
+  /// the adhan whose screen was opened, a resume and a tap can both ask for it
+  int? _shown;
+
   /// a fast day would schedule fake times on the phone
   bool get _isScenario => ref.read(flavorProvider).isDesignScenario || ref.read(fastDayProvider);
 
@@ -121,6 +124,8 @@ class _NotificationsBootState extends ConsumerState<NotificationsBoot> {
     super.initState();
     _lifecycle = AppLifecycleListener(
       onResume: () async {
+        _showPlaying();
+
         /// ios keeps the mark prayed title from init
         if (_locale != _initLocale) await _init();
         await _reschedule();
@@ -141,7 +146,12 @@ class _NotificationsBootState extends ConsumerState<NotificationsBoot> {
 
     /// a prayer logged while its adhan played keeps its notification until the adhan is over
     ref.listenManual(playbackProvider.select((playback) => playback.value?.id), (_, id) {
-      if (id == null) _cleanUp();
+      if (id == null) {
+        _shown = null;
+        _cleanUp();
+      } else {
+        _showPlaying();
+      }
     });
 
     /// what changed during a fast day is scheduled on real times once it is off
@@ -245,7 +255,7 @@ class _NotificationsBootState extends ConsumerState<NotificationsBoot> {
       at: at,
       sound: PrayerSound.adhan,
     );
-    ref.read(routerProvider).push(Routes.adhan(prayer, day));
+    _show(prayer, day);
     _stopPreview();
     await player.play(alert, await _texts(location), _recordingOf(prayer));
   }
@@ -284,7 +294,7 @@ class _NotificationsBootState extends ConsumerState<NotificationsBoot> {
 
         /// nothing would play, an adhan screen with no sound never ends
         if (!await player.canSound()) return router.go(Routes.prayerAt(day, prayer));
-        router.push(Routes.adhan(prayer, day, from: from));
+        _show(prayer, day, from: from);
         _stopPreview();
         final location = ref.read(locationProvider);
         if (location != null) {
@@ -296,6 +306,23 @@ class _NotificationsBootState extends ConsumerState<NotificationsBoot> {
         router.go(Routes.azkarSet(set));
       case NoTarget():
     }
+  }
+
+  void _show(Prayer prayer, DateTime day, {Duration from = Duration.zero}) {
+    final id = alertId(day, prayer, AlertKind.adhan);
+    if (_shown == id) return;
+    _shown = id;
+    ref.read(routerProvider).push(Routes.adhan(prayer, day, from: from));
+  }
+
+  /// an adhan that began with the phone locked or the app away gets its screen on the way back
+  void _showPlaying() {
+    final playback = ref.read(playbackProvider).value;
+    final id = playback?.id;
+    final alert = id == null ? null : alertFromId(id);
+    if (alert == null || alert.kind != AlertKind.adhan || playback!.ended || _isScenario) return;
+    if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) return;
+    _show(alert.prayer, alert.day);
   }
 
   Future<void> _cleanUp() async {
