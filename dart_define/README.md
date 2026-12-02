@@ -1,8 +1,7 @@
 # dart_define — two tiers of config
 
-The repo is private today, but private repos get shared, forked or made public
-later, and anything committed stays in git history forever. So config is split
-the same way a public repo would need it.
+The repo is public, and anything committed stays in git history forever. So
+config is split in two.
 
 ## Tier 1 — `<flavor>.json` (committed)
 

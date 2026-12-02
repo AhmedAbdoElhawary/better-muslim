@@ -1,20 +1,16 @@
-import 'dart:ui';
-
 import 'package:better_muslim/core/database/app_database.dart';
 import 'package:better_muslim/core/prayer_log/prayer_log.dart';
 import 'package:better_muslim/core/prayer_times/day_times.dart';
 import 'package:better_muslim/core/resources/design/bm_haptics.dart';
 import 'package:better_muslim/core/resources/design/bm_icons.dart';
-import 'package:better_muslim/core/resources/design/bm_tokens.dart';
 import 'package:better_muslim/core/resources/dimensions_manager.dart';
 import 'package:better_muslim/core/resources/font_manager.dart';
 import 'package:better_muslim/core/resources/strings_manager.dart';
+import 'package:better_muslim/core/resources/theme_manager.dart';
 import 'package:better_muslim/core/widgets/adaptive/text/adaptive_text.dart';
 import 'package:better_muslim/features/notifications/data/adhan_channel.dart';
 import 'package:better_muslim/features/notifications/domain/alert.dart';
 import 'package:better_muslim/features/notifications/presentation/providers/adhan_providers.dart';
-import 'package:better_muslim/features/notifications/presentation/view/adhan_colors.dart';
-import 'package:better_muslim/features/notifications/presentation/view/widgets/adhan_tint.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -65,33 +61,30 @@ class _MarkPrayed extends ConsumerWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: prayed ? null : () => _mark(ref),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(RadiusManager.md.r),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: BmGlass.blurSigma, sigmaY: BmGlass.blurSigma),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: AdhanColors.glass,
-                borderRadius: BorderRadius.circular(RadiusManager.md.r),
-                border: Border.all(color: AdhanColors.glassBorder),
-              ),
-              child: _ButtonBox(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    BmIcon.ui(BmUiIcon.check, size: SizeManager.iconChevron.r),
-                    const RSizedBox.horizontal(SpaceManager.adhanButtonIconGap),
-                    Flexible(
-                      child: MediumText(
-                        prayed ? StringsManager.prayed : StringsManager.markPrayed,
-                        fontSize: FontSizeManager.button,
-                        color: null,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ],
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: context.getColor(ThemeEnum.surface),
+            borderRadius: BorderRadius.circular(RadiusManager.md.r),
+            border: Border.all(color: context.getColor(ThemeEnum.outline)),
+          ),
+          child: _ButtonBox(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                BmIcon.ui(
+                  BmUiIcon.check,
+                  size: SizeManager.iconChevron.r,
+                  color: context.getColor(ThemeEnum.text),
                 ),
-              ),
+                const RSizedBox.horizontal(SpaceManager.adhanButtonIconGap),
+                Flexible(
+                  child: MediumText(
+                    prayed ? StringsManager.prayed : StringsManager.markPrayed,
+                    fontSize: FontSizeManager.button,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -115,18 +108,15 @@ class _StopAdhan extends ConsumerWidget {
         },
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: AdhanColors.primary,
+            color: context.getColor(ThemeEnum.primary),
             borderRadius: BorderRadius.circular(RadiusManager.md.r),
           ),
-          child: const AdhanTint(
-            AdhanColors.onPrimary,
-            child: _ButtonBox(
-              child: SemiBoldText(
-                StringsManager.stopAdhan,
-                fontSize: FontSizeManager.button,
-                color: null,
-                textAlign: TextAlign.center,
-              ),
+          child: const _ButtonBox(
+            child: SemiBoldText(
+              StringsManager.stopAdhan,
+              fontSize: FontSizeManager.button,
+              color: ThemeEnum.onPrimary,
+              textAlign: TextAlign.center,
             ),
           ),
         ),

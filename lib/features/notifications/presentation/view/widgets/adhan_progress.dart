@@ -1,17 +1,21 @@
 import 'package:better_muslim/core/extensions/time_format.dart';
+import 'package:better_muslim/core/prayer_times/day_times.dart';
 import 'package:better_muslim/core/resources/dimensions_manager.dart';
 import 'package:better_muslim/core/resources/font_manager.dart';
+import 'package:better_muslim/core/resources/theme_manager.dart';
 import 'package:better_muslim/core/settings/settings.dart';
 import 'package:better_muslim/core/widgets/adaptive/text/adaptive_text.dart';
 import 'package:better_muslim/features/notifications/presentation/providers/adhan_providers.dart';
-import 'package:better_muslim/features/notifications/presentation/view/adhan_colors.dart';
+import 'package:better_muslim/features/notifications/presentation/view/widgets/adhan_sky.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// elapsed, bar and total. a timeline, so it reads left to right in arabic too (FR-033)
 class AdhanProgress extends ConsumerWidget {
-  const AdhanProgress({super.key});
+  const AdhanProgress({required this.prayer, super.key});
+
+  final Prayer prayer;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -20,6 +24,8 @@ class AdhanProgress extends ConsumerWidget {
     final digits = ref.watch(
       settingsProvider.select((settings) => settings.value?.digits ?? Digits.eastern),
     );
+    final text = adhanText(prayer);
+    final muted = adhanMuted(prayer);
     final total = duration ?? Duration.zero;
     final elapsed = position ?? Duration.zero;
     final fraction = total == Duration.zero
@@ -39,7 +45,7 @@ class AdhanProgress extends ConsumerWidget {
               clock(elapsed),
               translate: false,
               fontSize: FontSizeManager.label,
-              color: null,
+              color: muted,
               tabularFigures: true,
             ),
             const RSizedBox.horizontal(SpaceManager.adhanProgressGap),
@@ -49,11 +55,11 @@ class AdhanProgress extends ConsumerWidget {
                 child: RSizedBox(
                   height: SizeManager.adhanBar,
                   child: ColoredBox(
-                    color: AdhanColors.track,
+                    color: context.getColor(text).withValues(alpha: .22),
                     child: FractionallySizedBox(
                       alignment: Alignment.centerLeft,
                       widthFactor: fraction,
-                      child: const ColoredBox(color: AdhanColors.fill),
+                      child: ColoredBox(color: context.getColor(text)),
                     ),
                   ),
                 ),
@@ -64,7 +70,7 @@ class AdhanProgress extends ConsumerWidget {
               clock(total),
               translate: false,
               fontSize: FontSizeManager.label,
-              color: null,
+              color: muted,
               tabularFigures: true,
             ),
           ],

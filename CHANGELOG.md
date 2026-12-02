@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.1]
+
+- The adhan screen now has your theme's sky and colors, with the sun in the middle and the progress
+  under it
+- Opening the app while an adhan plays brings back the adhan screen
+- The recitation and the adhan show the app's icon in their notifications
+- The countdown notification on Android shows a minus before the time left
+- The medium widget shows the prayer names and times bigger and bolder
+- Home shows a different verse each time you open the app
+- The sky on Home fades more gently into the page
+
 ## [1.0.0]
 
 The first release of Better Muslim.
@@ -12,5 +23,5 @@ The first release of Better Muslim.
 - The Quran page by page, with recitation, tafsir, translation, bookmarks and notes
 - Morning and evening azkar, tasbih and duas
 - The Hijri calendar
-- Eight themes in light and dark, in English and Arabic
+- 16 themes in light and dark, in English and Arabic
 - No account and no ads. Your location, prayers and notes stay on your phone

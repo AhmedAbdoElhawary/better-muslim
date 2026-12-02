@@ -95,7 +95,8 @@ object CountdownNotification {
         views.setContentDescription(R.id.surfaces_countdown_picture, data.spoken(entry, now))
         val timer = if (data.isArabic) R.id.surfaces_timer_left else R.id.surfaces_timer_right
         views.setViewVisibility(timer, View.VISIBLE)
-        views.setChronometer(timer, SystemClock.elapsedRealtime() + entry.getLong("at") - now, null, true)
+        // a minus sign so it reads as time left, not the prayer's time
+        views.setChronometer(timer, SystemClock.elapsedRealtime() + entry.getLong("at") - now, "\u2212%s", true)
         views.setChronometerCountDown(timer, true)
         views.setTextColor(timer, palette.color(context, "live"))
         return views

@@ -546,14 +546,20 @@ class _HeaderText extends ConsumerWidget {
 
   /// the pill's hit area is taller than its drawing, the paddings give that back
   static const _hitInset = (SizeManager.hit - SizeManager.locationPill) / 2;
+  static const _scrimStops = 8;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final hasLocation = ref.watch(locationProvider.select((location) => location != null));
     final bright = ref.watch(skyBrightProvider);
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-    final clear = context.getColor(ThemeEnum.transparent);
     final scrim = context.getColor(ThemeEnum.skyScrim);
+
+    /// eased at both ends, a straight ramp turns on a hard line the eye sees as a shadow band
+    final rise = [
+      for (var i = 0; i <= _scrimStops; i++)
+        scrim.withValues(alpha: scrim.a * Curves.easeInOut.transform(i / _scrimStops)),
+    ];
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -567,7 +573,7 @@ class _HeaderText extends ConsumerWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [clear, scrim],
+                  colors: rise,
                 ),
               ),
             ),
@@ -576,8 +582,8 @@ class _HeaderText extends ConsumerWidget {
         Positioned(
           left: 0,
           right: 0,
-          bottom: -SizeManager.skyScrimFade.r,
-          height: SizeManager.skyScrimFade.r,
+          bottom: -SizeManager.homeScrimFade.r,
+          height: SizeManager.homeScrimFade.r,
           child: _Scrim(
             bright: bright,
             child: DecoratedBox(
@@ -585,7 +591,7 @@ class _HeaderText extends ConsumerWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [scrim, clear],
+                  colors: rise.reversed.toList(),
                 ),
               ),
             ),

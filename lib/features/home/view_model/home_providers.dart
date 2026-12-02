@@ -80,7 +80,7 @@ final markerShareProvider = Provider<double?>((ref) {
 final verseOfDayProvider = FutureProvider<VerseOfDay>((ref) async {
   final today = ref.watch(todayProvider);
   final assets = await ref.watch(quranAssetsProvider.future);
-  final key = verseOfDay(today, assets.verseCandidates());
+  final key = verseOfDay(today, assets.verseCandidates(), seed: randomEveryOpen ? launchSeed : 0);
   final text = await assets.ayahText(key);
   final translation = (await assets.surahText(key.surah)).translation[key.ayah - 1];
   return VerseOfDay(key: key, surah: assets.surah(key.surah), text: text, translation: translation);

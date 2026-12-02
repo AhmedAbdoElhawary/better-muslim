@@ -72,16 +72,12 @@ abstract final class SpaceManager {
   static const double dayCompleteDots = 24;
   static const double dayCompleteRise = 6;
 
-  /// adhan (4.03), positions are in the 393 x 852 frame of the mockup
-  static const double adhanHaloTop = 400;
-  static const double adhanSunTop = 500;
-  static const double adhanHorizonTop = 540;
+  /// adhan (4.03)
   static const double adhanHeaderTop = 120;
   static const double adhanHeaderGap = 10;
   static const double adhanNameTop = 8;
-  static const double adhanProgressTop = 22;
+  static const double adhanSunGlow = 28;
   static const double adhanProgressGap = 10;
-  static const double adhanCardTop = 572;
   static const double adhanCardV = 16;
   static const double adhanCardH = 18;
   static const double adhanCardGap = 6;
@@ -489,6 +485,7 @@ abstract final class SizeManager {
   static const double prayerBar = 3;
   static const double homeGlowBlur = 6;
   static const double skyScrimFade = 48;
+  static const double homeScrimFade = 96;
   static const double arcPointDot = 4;
 
   /// the night marker's three stars, each this far from the marker's point
@@ -525,10 +522,10 @@ abstract final class SizeManager {
   /// adhan (4.03)
   static const double adhanSun = 84;
   static const double adhanHorizon = 1;
-  static const double adhanSunBlur = 50;
-  static const double adhanSunSpread = 18;
-  static const double adhanHaloW = 420;
-  static const double adhanHaloH = 280;
+
+  /// home's night marker at the adhan sun's size
+  static const double adhanNightStar = 36;
+  static const double adhanNightStarSpread = 26;
   static const double adhanStar = 34;
   static const double adhanProgress = 200;
   static const double adhanBar = 3;

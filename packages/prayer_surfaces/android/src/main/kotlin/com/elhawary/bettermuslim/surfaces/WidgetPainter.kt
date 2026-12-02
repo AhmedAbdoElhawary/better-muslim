@@ -236,13 +236,13 @@ class WidgetPainter(
             val box = RectF(left, row.top, left + cellWidth, row.bottom)
             val current = index == next
             drawHighlight(canvas, box, current, plain = alpha(color("text"), 0.05f))
-            val label = text(10f, body(data, if (current) 600 else 400), color(if (current) "gold" else "label"))
-            val time = text(12f, body(data, 500), color("text"), tabular = true)
+            val label = text(11f, body(data, 700), color(if (current) "gold" else "label"))
+            val time = text(14f, body(data, 700), color("text"), tabular = true)
             var y = box.centerY() - dp(CELL_TEXT) / 2
-            drawLine(canvas, ellipsize(cell.getString("name"), label, cellWidth), label, box.centerX(), y, dp(10f * NORMAL), Paint.Align.CENTER)
-            y += dp(10f * NORMAL) + dp(3f)
-            drawLine(canvas, cell.getString("time"), time, box.centerX(), y, dp(12f * NORMAL), Paint.Align.CENTER)
-            y += dp(12f * NORMAL) + dp(3f)
+            drawLine(canvas, ellipsize(cell.getString("name"), label, cellWidth), label, box.centerX(), y, dp(11f * NORMAL), Paint.Align.CENTER)
+            y += dp(11f * NORMAL) + dp(3f)
+            drawLine(canvas, cell.getString("time"), time, box.centerX(), y, dp(14f * NORMAL), Paint.Align.CENTER)
+            y += dp(14f * NORMAL) + dp(3f)
             if (cell.getBoolean("logged")) drawCheck(canvas, box.centerX(), y + dp(5f), dp(10f))
         }
     }
@@ -415,10 +415,9 @@ class WidgetPainter(
         const val NORMAL = 1.2f
         const val MARCELLUS = 1.15f
 
-        // a medium cell: 8, the name, 3, the time, 3, the 10 mark, 7. the tree's height, only the
-        // text went smaller to fit the width
+        // a medium cell: 8, the name, 3, the time, 3, the 10 mark, 7
         private const val CELL = 8f + 11f * NORMAL + 3f + 14f * NORMAL + 3f + 10f + 7f
-        private const val CELL_TEXT = 10f * NORMAL + 3f + 12f * NORMAL + 3f + 10f
+        private const val CELL_TEXT = 11f * NORMAL + 3f + 14f * NORMAL + 3f + 10f
 
         private const val MEDIUM_TOP = 14f + 24f * MARCELLUS + 12f * NORMAL
 

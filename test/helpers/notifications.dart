@@ -122,10 +122,14 @@ class FakePlayer extends AdhanPlayer {
   FakePlayer({
     this.position = const Duration(seconds: 42),
     this.duration = const Duration(minutes: 2, seconds: 56),
+    this.idle = false,
   });
 
   final Duration position;
   final Duration duration;
+
+  /// nothing playing, so the boot opens no adhan screen for it
+  final bool idle;
   final played = <Alert>[];
   final recordings = <AdhanRecording>[];
   int stops = 0;
@@ -154,6 +158,9 @@ class FakePlayer extends AdhanPlayer {
   Future<Duration> length(Prayer prayer, AdhanRecording recording) async => duration;
 
   @override
-  Stream<Playback> get playback =>
-      Stream.value(Playback(id: 1, playing: true, position: position, duration: duration));
+  Stream<Playback> get playback => Stream.value(
+    idle
+        ? const Playback()
+        : Playback(id: 1, playing: true, position: position, duration: duration),
+  );
 }
