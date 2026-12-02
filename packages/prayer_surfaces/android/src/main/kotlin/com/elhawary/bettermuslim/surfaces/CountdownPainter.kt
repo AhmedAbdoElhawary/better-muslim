@@ -141,6 +141,6 @@ class CountdownPainter(
         private const val MIN_NAME = 18f
 
         // the reminder is 30 minutes at most, the countdown never shows hours
-        private const val WIDEST = "00:00"
+        private const val WIDEST = "\u221200:00"
     }
 }
