@@ -14,6 +14,10 @@ The Play Console answers and the release steps are in `.github/LAUNCH.md`.
       PrayerWidgets target in Xcode. (`ios/PrayerWidgets/Info.plist`,
       `ios/PrayerWidgets/PrayerWidgets.entitlements`)
 - [ ] Note the Team ID, it goes into the project after this.
+- [ ] Export compliance in App Store Connect: the database uses sqlite3mc's own AES, so the answer is
+      "standard encryption algorithms", not "none". Then `ITSAppUsesNonExemptEncryption` can go in
+      Info.plist so it stops asking on every build.
+- [ ] App Store screenshots: 1320 × 2868, a separate set from the Play ones in `store/`.
 
 ## Android
 
