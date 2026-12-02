@@ -101,6 +101,7 @@ flutter:
     - assets/icons/filled/
     - assets/icons/ui/
     - assets/brand/
+    - assets/app_icon/png/play_store_512.png
     - assets/ornaments/
     - assets/l10n/
     - assets/places/
