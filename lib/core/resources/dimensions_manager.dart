@@ -485,6 +485,7 @@ abstract final class SizeManager {
   static const double prayerBar = 3;
   static const double homeGlowBlur = 6;
   static const double skyScrimFade = 48;
+  static const double homeScrimFade = 96;
   static const double arcPointDot = 4;
 
   /// the night marker's three stars, each this far from the marker's point
