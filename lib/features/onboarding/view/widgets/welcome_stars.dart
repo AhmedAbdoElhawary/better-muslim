@@ -1,13 +1,9 @@
-import 'dart:ui' show lerpDouble;
-
-import 'package:better_muslim/core/prayer_times/sky_state.dart';
 import 'package:better_muslim/core/resources/theme_manager.dart';
 import 'package:better_muslim/features/onboarding/model/sun_choreography.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// 4.10's ten stars: out of the sun to their places (R7)
-class WelcomeStars extends ConsumerWidget {
+/// 4.10's ten stars: out of the sun to their places (R7). they stay on a day sky too
+class WelcomeStars extends StatelessWidget {
   const WelcomeStars({
     required this.ch,
     required this.origin,
@@ -28,8 +24,7 @@ class WelcomeStars extends ConsumerWidget {
   final double shown;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final on = ref.watch(skyStateProvider.select(starsOn));
+  Widget build(BuildContext context) {
     return RepaintBoundary(
       child: CustomPaint(
         painter: WelcomeStarsPainter(
@@ -37,7 +32,6 @@ class WelcomeStars extends ConsumerWidget {
           origin: origin,
           flight: flight,
           shown: shown,
-          strength: on ? 1 : 0,
           starOpacity: context.starOpacity,
           color: context.getColor(ThemeEnum.onSkyBright),
           still: MediaQuery.disableAnimationsOf(context),
@@ -53,7 +47,6 @@ class WelcomeStarsPainter extends CustomPainter {
     required this.origin,
     required this.flight,
     required this.shown,
-    required this.strength,
     required this.starOpacity,
     required this.color,
     required this.still,
@@ -63,9 +56,6 @@ class WelcomeStarsPainter extends CustomPainter {
   final Offset origin;
   final double flight;
   final double shown;
-
-  /// the sky's star strength, a day sky has none so they fade as they land
-  final double strength;
   final double starOpacity;
   final Color color;
 
@@ -98,10 +88,7 @@ class WelcomeStarsPainter extends CustomPainter {
       if (t <= 0) continue;
       final place = Offset(left + (star[0] + star[2] / 2) * u, (star[1] + star[2] / 2) * u);
       final at = still ? place : Offset.lerp(origin, place, t)!;
-
-      /// bright as they leave the sun, the sky's own strength once landed
-      final land = lerpDouble(1, strength, t)!;
-      final opacity = starOpacity * land * shown * (still ? t : 1);
+      final opacity = starOpacity * shown * (still ? t : 1);
       canvas.drawCircle(
         at,
         star[2] / 2 * u * (still ? 1 : t),
@@ -117,7 +104,6 @@ class WelcomeStarsPainter extends CustomPainter {
       old.origin != origin ||
       old.flight != flight ||
       old.shown != shown ||
-      old.strength != strength ||
       old.starOpacity != starOpacity ||
       old.color != color ||
       old.still != still;

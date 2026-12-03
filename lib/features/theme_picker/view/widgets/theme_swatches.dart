@@ -17,7 +17,7 @@ const _columns = 4;
 /// the gradient's sky1 sits at 60% of the dark half
 const _skyStop = .6;
 
-/// the 8 themes in the 4.15 order, each half dark and half light
+/// the 16 themes in the 4.15 order, each half dark and half light
 class ThemeSwatches extends ConsumerWidget {
   const ThemeSwatches({super.key});
 

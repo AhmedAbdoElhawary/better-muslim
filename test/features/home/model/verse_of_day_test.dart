@@ -28,6 +28,11 @@ void main() {
     }
   });
 
+  test('another launch seed picks another ayah the same day', () {
+    final date = DateTime(2026, 10, 15);
+    expect(verseOfDay(date, candidates, seed: 1), isNot(verseOfDay(date, candidates)));
+  });
+
   test('no candidates throws', () {
     expect(() => verseOfDay(DateTime(2026, 10, 15), []), throwsA(anything));
   });

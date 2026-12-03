@@ -75,24 +75,24 @@ private struct StripCell: View {
   var body: some View {
     VStack(spacing: 3) {
       Text(cell.name)
-        .font(fonts.body(10, weight: current ? 600 : 400))
+        .font(fonts.body(11, weight: 700))
         .foregroundColor(current ? palette.gold : palette.label)
         .lineLimit(1)
         .minimumScaleFactor(0.8)
-        .line(10)
+        .line(11)
       Text(cell.time)
-        .font(fonts.numbers(12, weight: 500))
+        .font(fonts.numbers(14, weight: 700))
         .foregroundColor(palette.text)
         .lineLimit(1)
         .minimumScaleFactor(0.7)
-        .line(12)
+        .line(14)
       ZStack {
         if cell.logged { Check(size: 10) }
       }
       .frame(height: 10)
     }
     .frame(maxWidth: .infinity)
-    /// the tree's height, only the text went smaller to fit the width
+    /// the tree's height
     .frame(height: 61)
     .background(
       RoundedRectangle(cornerRadius: 12, style: .continuous)

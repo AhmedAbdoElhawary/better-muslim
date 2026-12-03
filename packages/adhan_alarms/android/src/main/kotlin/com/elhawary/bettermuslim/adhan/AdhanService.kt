@@ -9,6 +9,8 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.content.res.AssetFileDescriptor
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -58,6 +60,15 @@ class AdhanService : Service() {
     // the shade and the session only redraw when this changes
     private var shown: String? = null
     private val handler = Handler(Looper.getMainLooper())
+
+    // the launcher icon beside the prayer's name, as the recitation shows it
+    private val art: Bitmap by lazy {
+        val icon = packageManager.getApplicationIcon(applicationInfo)
+        Bitmap.createBitmap(ART_PX, ART_PX, Bitmap.Config.ARGB_8888).also { bitmap ->
+            icon.setBounds(0, 0, ART_PX, ART_PX)
+            icon.draw(Canvas(bitmap))
+        }
+    }
 
     private val tick = object : Runnable {
         override fun run() {
@@ -149,6 +160,7 @@ class AdhanService : Service() {
                 .putString(MediaMetadataCompat.METADATA_KEY_TITLE, next.getString("mediaTitle"))
                 .putString(MediaMetadataCompat.METADATA_KEY_ARTIST, next.getString("mediaSubtitle"))
                 .putLong(MediaMetadataCompat.METADATA_KEY_DURATION, media.duration.toLong())
+                .putBitmap(MediaMetadataCompat.METADATA_KEY_ART, art)
                 .build(),
         )
         fadeIn(media)
@@ -367,6 +379,7 @@ class AdhanService : Service() {
             .setContentTitle(current.getString("mediaTitle"))
             .setContentText(current.getString("mediaSubtitle"))
             .setSubText(current.getString("subText"))
+            .setLargeIcon(art)
             .setCategory(NotificationCompat.CATEGORY_TRANSPORT)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setSilent(true)
@@ -425,6 +438,7 @@ class AdhanService : Service() {
         private const val FADE_MILLIS = 1500L
         private const val FLIP_MILLIS = 500L
         private const val POWER_GRACE_MILLIS = 2000L
+        private const val ART_PX = 256
 
         // m/s², gravity is 9.8 on the screen's axis when it lies flat
         private const val FACE_DOWN_Z = 8f

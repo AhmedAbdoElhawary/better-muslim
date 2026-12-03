@@ -6,12 +6,12 @@ import 'package:better_muslim/core/resources/dimensions_manager.dart';
 import 'package:better_muslim/core/widgets/adaptive/padding/adaptive_padding.dart';
 import 'package:better_muslim/core/widgets/custom_opacity.dart';
 import 'package:better_muslim/features/notifications/presentation/providers/adhan_providers.dart';
-import 'package:better_muslim/features/notifications/presentation/view/adhan_colors.dart';
 import 'package:better_muslim/features/notifications/presentation/view/widgets/adhan_buttons.dart';
 import 'package:better_muslim/features/notifications/presentation/view/widgets/adhan_dua_card.dart';
 import 'package:better_muslim/features/notifications/presentation/view/widgets/adhan_header.dart';
+import 'package:better_muslim/features/notifications/presentation/view/widgets/adhan_progress.dart';
 import 'package:better_muslim/features/notifications/presentation/view/widgets/adhan_sky.dart';
-import 'package:better_muslim/features/notifications/presentation/view/widgets/adhan_tint.dart';
+import 'package:better_muslim/features/notifications/presentation/view/widgets/adhan_sun.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -42,23 +42,19 @@ class AdhanPage extends ConsumerWidget {
         if (didPop) ref.read(adhanPlayerProvider).stop();
       },
       child: Scaffold(
-        backgroundColor: AdhanColors.skyStops.first,
-        body: AdhanTint(
-          AdhanColors.text,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              AdhanSky(prayer: prayer, day: day),
-              _Content(prayer: prayer, day: day),
-            ],
-          ),
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            AdhanSky(prayer: prayer),
+            _Content(prayer: prayer, day: day),
+          ],
         ),
       ),
     );
   }
 }
 
-/// 4.03's positions at text scale 1, and a scroll instead of overlaps at 2.0
+/// the header, the sun with the progress under it, the dua and the buttons. a scroll at 2.0
 class _Content extends StatelessWidget {
   const _Content({required this.prayer, required this.day});
 
@@ -83,14 +79,15 @@ class _Content extends StatelessWidget {
                 _Reveal(
                   child: AdhanHeader(prayer: prayer, day: day),
                 ),
-
-                /// the free height split as on the 852 pt mockup, so the card lands at 572 there
-                const Spacer(flex: 5),
+                const Spacer(),
+                AdhanSun(prayer: prayer),
+                _Reveal(child: AdhanProgress(prayer: prayer)),
+                const Spacer(),
                 const HorizontalPadding(
                   padding: SpaceManager.screen,
                   child: _Reveal(child: AdhanDuaCard()),
                 ),
-                const Spacer(flex: 2),
+                const Spacer(),
                 HorizontalPadding(
                   padding: SpaceManager.screen,
                   child: AdhanButtons(prayer: prayer, day: day),
