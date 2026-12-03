@@ -13,7 +13,7 @@ My account is personal and newer than 13 Nov 2023, so production waits for a clo
 - [x] The privacy policy is approved and live at
       `https://ahmedabdoelhawary.github.io/better-muslim-content/privacy/`, and the row in More ›
       About opens it.
-- [ ] Sentry project: Settings › Security & Privacy › "Prevent Storing of IP Addresses" is on. The
+- [x] Sentry project: Settings › Security & Privacy › "Prevent Storing of IP Addresses" is on. The
       privacy policy says it is.
 - [x] Sentry alert "Email me on every new production issue" is on.
 - [x] Screenshots and the feature graphic are done for Android, in `store/`.
@@ -123,7 +123,8 @@ video link (unlisted YouTube or a Drive link anyone can open).
 > when the screen locks and the adhan is cut off after a few seconds.
 
 Video, about 40 seconds:
-1. Open a surah, tap play, lock the phone, show the notification with pause and stop.
+1. Open a surah, tap play, go to the home screen, pull down the notification, tap pause and play.
+   The phone's recorder stops on lock, so leaving the app shows the same thing.
 2. More › Adhan and reminders, pick the full adhan for a prayer.
 3. Dev build › More › Notifications (dev) › Test adhan in 1 min, show the adhan playing with its
    notification, tap Stop.
