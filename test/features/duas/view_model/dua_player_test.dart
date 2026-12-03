@@ -1,7 +1,9 @@
 import 'dart:io';
 
+import 'package:audio_service/audio_service.dart';
 import 'package:better_muslim/core/audio/audio_use.dart';
 import 'package:better_muslim/core/audio/clip_player.dart';
+import 'package:better_muslim/core/audio/media_session.dart';
 import 'package:better_muslim/core/quran/ayah_key.dart';
 import 'package:better_muslim/core/quran/recitation_files.dart';
 import 'package:better_muslim/features/duas/model/dua.dart';
@@ -103,6 +105,36 @@ void main() {
     clips.end();
     await pumpEventQueue();
     expect(container.read(audioUseProvider), AudioUse.none);
+  });
+
+  test('the notification pauses it, the card shows listen and a tap carries on', () async {
+    await player().toggle(first);
+    await MediaSession.instance.pause();
+    expect(container.read(duaPlayerProvider), isNull);
+    expect(clips.pauses, 1);
+    expect(MediaSession.instance.playbackState.value.playing, isFalse);
+
+    await player().toggle(first);
+    expect(container.read(duaPlayerProvider), 'd1');
+    expect(clips.resumes, 1);
+    expect(clips.played, hasLength(1));
+
+    await player().pause();
+    await MediaSession.instance.play();
+    expect(container.read(duaPlayerProvider), 'd1');
+    expect(clips.resumes, 2);
+    expect(MediaSession.instance.mediaItem.value?.id, 'dua/d1');
+  });
+
+  test('stop while paused clears it, the notification goes', () async {
+    await player().toggle(first);
+    await player().pause();
+    await player().stop();
+
+    expect(clips.stops, 1);
+    expect(MediaSession.instance.playbackState.value.processingState, AudioProcessingState.idle);
+    await player().toggle(first);
+    expect(clips.played, hasLength(2));
   });
 
   test('offline with its clip not on the phone it fails and plays nothing', () async {
