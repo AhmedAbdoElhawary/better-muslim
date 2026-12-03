@@ -30,8 +30,9 @@ class DownloadService : Service() {
             }
             foregroundId = id
         }
+        // it ended before the service came up, so the notification just posted goes with it
         if (running.isEmpty()) {
-            stopForeground(Service.STOP_FOREGROUND_DETACH)
+            stopForeground(Service.STOP_FOREGROUND_REMOVE)
             stopSelf()
         }
         return START_NOT_STICKY
@@ -91,7 +92,7 @@ class DownloadService : Service() {
         fun end(context: Context, id: Int, failed: String?) {
             val manager = context.getSystemService(NotificationManager::class.java)
             running.remove(id)
-            handOver(context, manager, id)
+            handOver(context, manager, id, remove = true)
             manager.cancel(id)
             if (failed != null) {
                 manager.notify(
@@ -106,13 +107,14 @@ class DownloadService : Service() {
             }
         }
 
-        // the service's notification goes to the next running download, or the service stops
-        private fun handOver(context: Context, manager: NotificationManager, id: Int) {
+        // the service's notification goes to the next running download, or the service stops.
+        // remove, android ignores a cancel while the notification is still the service's
+        private fun handOver(context: Context, manager: NotificationManager, id: Int, remove: Boolean = false) {
             val current = service ?: return
             if (foregroundId != id) return
             val next = running.entries.firstOrNull()
             if (next == null) {
-                current.stopForeground(Service.STOP_FOREGROUND_DETACH)
+                current.stopForeground(if (remove) Service.STOP_FOREGROUND_REMOVE else Service.STOP_FOREGROUND_DETACH)
                 current.stopSelf()
                 foregroundId = null
                 return

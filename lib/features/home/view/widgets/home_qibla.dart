@@ -37,9 +37,6 @@ class HomeQibla extends StatelessWidget {
 class _Dial extends ConsumerWidget {
   const _Dial();
 
-  /// the icon's needle points this far right of up
-  static const _needle = 45;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final turn = ref.watch(homeQiblaProvider);
@@ -55,7 +52,7 @@ class _Dial extends ConsumerWidget {
           dimension: SizeManager.hit,
           child: Center(
             child: Transform.rotate(
-              angle: (turn - _needle) * math.pi / 180,
+              angle: turn * math.pi / 180,
               child: AnimatedSwitcher(
                 duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : BmMotion.micro,
                 child: KeyedSubtree(

@@ -22,7 +22,7 @@ const _spread = 2654435761;
 const _wrap = 0x100000000;
 
 /// true gives a new ayah on each cold start, false the same one all day on every phone
-const randomEveryOpen = true;
+const randomEveryOpen = false;
 
 /// picked once a launch, so coming back from the background keeps the ayah
 final launchSeed = Random().nextInt(_wrap);

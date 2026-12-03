@@ -28,6 +28,8 @@ import 'generated/schema_v29.dart' as v29;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v30.dart' as v30;
 import 'generated/schema_v31.dart' as v31;
+import 'generated/schema_v32.dart' as v32;
+import 'generated/schema_v33.dart' as v33;
 import 'generated/schema_v4.dart' as v4;
 import 'generated/schema_v5.dart' as v5;
 import 'generated/schema_v6.dart' as v6;
@@ -1097,6 +1099,23 @@ void main() {
         expect(settings.adhanButtonsStop, 1);
         expect(settings.prayerSilent, 0);
         expect(settings.prayerSilentMinutes, 20);
+      },
+    );
+  });
+
+  test('v32 to v33 keeps the saved flip, a new row has it off', () async {
+    await verifier.testWithDataIntegrity(
+      oldVersion: 32,
+      newVersion: 33,
+      createOld: v32.DatabaseAtV32.new,
+      createNew: v33.DatabaseAtV33.new,
+      openTestedDatabase: AppDatabase.forTesting,
+      createItems: (batch, oldDb) => batch.insert(oldDb.settings, const v32.SettingsCompanion()),
+      validateItems: (newDb) async {
+        expect((await newDb.select(newDb.settings).getSingle()).adhanFlipStops, 1);
+        await newDb.delete(newDb.settings).go();
+        await newDb.into(newDb.settings).insert(const v33.SettingsCompanion());
+        expect((await newDb.select(newDb.settings).getSingle()).adhanFlipStops, 0);
       },
     );
   });

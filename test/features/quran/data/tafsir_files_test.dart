@@ -155,7 +155,12 @@ void main() {
     final tafsir = files((_) async => (length: _body.length, bytes: chunks.stream));
     final running = failure(download(tafsir));
     chunks.add(_body.sublist(0, 10));
-    await pumpEventQueue();
+
+    /// the .part is real disk io, one pump isn't enough on a slow runner
+    final part = File('${root.path}/tafsir/ibn_kathir.json.gz.part');
+    while (!part.existsSync()) {
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
     expect(left(), ['ibn_kathir.json.gz.part']);
     tafsir.cancel(TafsirSource.ibnKathir);
     chunks.add(_body.sublist(10));

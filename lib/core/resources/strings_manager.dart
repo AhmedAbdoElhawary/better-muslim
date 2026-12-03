@@ -710,6 +710,7 @@ abstract final class StringsManager {
   static const String downloadSurah = 'downloadSurah';
   static const String surahDownloaded = 'surahDownloaded';
   static const String downloads = 'downloads';
+  static const String mediaChannel = 'mediaChannel';
   static const String noDownloads = 'noDownloads';
   static const String noDownloadsBody = 'noDownloadsBody';
   static const String deleteDownloadTitle = 'deleteDownloadTitle';

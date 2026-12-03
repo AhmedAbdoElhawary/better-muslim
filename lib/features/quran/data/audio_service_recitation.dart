@@ -5,43 +5,18 @@ import 'dart:math' as math;
 import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:better_muslim/core/audio/clip_player.dart';
+import 'package:better_muslim/core/audio/media_session.dart';
 import 'package:better_muslim/core/quran/ayah_key.dart';
 import 'package:better_muslim/core/quran/recitation_files.dart';
 import 'package:better_muslim/core/settings/quran.dart';
 import 'package:better_muslim/features/quran/domain/recitation.dart';
-import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
-import 'package:path_provider/path_provider.dart';
 
 /// the recitation on its own player, in the background and on the lock screen (research R10, R11).
 /// the playlist grows as the files come in, so repeats and ayah changes stay gapless
 class AudioServiceRecitation implements Recitation {
   AudioServiceRecitation(this._files) {
-    _handler = _Handler(this);
     _listen();
-  }
-
-  /// once, from the app's own run, never a background engine. after the cold open's first frame,
-  /// the handler keeps what was published before and hands it over
-  Future<void> start({required String channel}) async {
-    await AudioService.init(
-      builder: () => _handler,
-      config: AudioServiceConfig(
-        androidNotificationChannelId: 'com.elhawary.bettermuslim.recitation',
-        androidNotificationChannelName: channel,
-        androidNotificationIcon: 'drawable/ic_notification',
-      ),
-    );
-    _handler.art = await _artwork();
-  }
-
-  /// audio_service reads artwork only from a file or the web. written every run, so a new icon
-  /// replaces the old one
-  static Future<Uri> _artwork() async {
-    final data = await rootBundle.load('assets/app_icon/png/play_store_512.png');
-    final file = File('${(await getApplicationSupportDirectory()).path}/recitation_art.png');
-    await file.writeAsBytes(data.buffer.asUint8List(), flush: true);
-    return file.uri;
   }
 
   final RecitationFiles _files;
@@ -50,7 +25,6 @@ class AudioServiceRecitation implements Recitation {
   /// reads an ayah's length for ±10 s when it hasn't played yet, it never plays
   final _probe = AudioPlayer();
   final _lengths = <(Reciter, AyahKey), Duration>{};
-  late final _Handler _handler;
   final _states = StreamController<RecitationState>.broadcast();
   RecitationState _state = const RecitationState();
   MediaText? _media;
@@ -99,7 +73,31 @@ class AudioServiceRecitation implements Recitation {
   void _emit(RecitationState state) {
     _state = state;
     _states.add(state);
-    _handler.publish(state, _media);
+    _publish(state);
+  }
+
+  /// the lock screen and the notification: previous, play or pause, next
+  void _publish(RecitationState state) {
+    final (ayah, media) = (state.ayah, _media);
+    MediaSession.instance.publish(
+      this,
+      buttons: (play: resume, pause: pause, stop: stop, next: next, previous: previous),
+      item: media == null || ayah == null
+          ? null
+          : (
+              id: '${state.reciter.name}/$ayah',
+              title: media.title(readAyah(ayah)),
+              artist: media.artist(state.reciter),
+            ),
+      processing: switch (state.status) {
+        RecitationStatus.idle => AudioProcessingState.idle,
+        RecitationStatus.loading => AudioProcessingState.loading,
+        _ => AudioProcessingState.ready,
+      },
+      playing: state.status == RecitationStatus.playing,
+      position: state.position,
+      speed: state.speed,
+    );
   }
 
   void _listen() {
@@ -481,63 +479,4 @@ class AudioServiceRecitation implements Recitation {
     await _player.stop();
     await (await AudioSession.instance).setActive(false);
   }
-}
-
-/// the lock screen and the notification: previous, play or pause, next
-class _Handler extends BaseAudioHandler {
-  _Handler(this._recitation);
-
-  final AudioServiceRecitation _recitation;
-
-  /// the app icon beside the surah and the reciter
-  Uri? art;
-
-  void publish(RecitationState state, MediaText? media) {
-    final ayah = state.ayah;
-    final id = '${state.reciter.name}/$ayah';
-    if (media != null && ayah != null && mediaItem.value?.id != id) {
-      mediaItem.add(
-        MediaItem(
-          id: id,
-          title: media.title(readAyah(ayah)),
-          artist: media.artist(state.reciter),
-          artUri: art,
-        ),
-      );
-    }
-    final playing = state.status == RecitationStatus.playing;
-    playbackState.add(
-      PlaybackState(
-        controls: [
-          MediaControl.skipToPrevious,
-          if (playing) MediaControl.pause else MediaControl.play,
-          MediaControl.skipToNext,
-        ],
-        androidCompactActionIndices: const [0, 1, 2],
-        processingState: switch (state.status) {
-          RecitationStatus.idle => AudioProcessingState.idle,
-          RecitationStatus.loading => AudioProcessingState.loading,
-          _ => AudioProcessingState.ready,
-        },
-        playing: playing,
-        updatePosition: state.position,
-        speed: state.speed,
-      ),
-    );
-  }
-
-  @override
-  Future<void> play() => _recitation.resume();
-
-  @override
-  Future<void> pause() => _recitation.pause();
-
-  @override
-  Future<void> skipToNext() => _recitation.next();
-
-  @override
-  Future<void> skipToPrevious() => _recitation.previous();
-
-  @override
-  Future<void> stop() => _recitation.stop();
 }
