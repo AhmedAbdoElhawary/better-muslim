@@ -188,7 +188,7 @@ class NotificationScheduler {
     required Map<Prayer, PrayerTone> tones,
     required AlertTexts texts,
     bool azkarVoice = true,
-    bool flipStops = true,
+    bool flipStops = false,
     bool buttonsStop = true,
 
     /// 0 is off
