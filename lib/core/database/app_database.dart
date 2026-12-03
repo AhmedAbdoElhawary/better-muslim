@@ -152,7 +152,7 @@ class Settings extends Table {
   TextColumn get translation => textEnum<Translation>().nullable()();
 
   /// android only, the full adhan is kotlin's and ios can't touch a posted sound
-  BoolColumn get adhanFlipStops => boolean().withDefault(const Constant(true))();
+  BoolColumn get adhanFlipStops => boolean().withDefault(const Constant(false))();
   BoolColumn get adhanButtonsStop => boolean().withDefault(const Constant(true))();
 
   /// do not disturb after each prayer's sound, for this many minutes from its time
@@ -392,7 +392,7 @@ class AppDatabase extends _$AppDatabase {
   );
 
   @override
-  int get schemaVersion => 32;
+  int get schemaVersion => 33;
 
   /// the category every bookmark lands in until I pick another
   static const defaultCategory = 1;
@@ -666,6 +666,10 @@ class AppDatabase extends _$AppDatabase {
       },
       from31To32: (m, schema) async {
         await m.addColumn(schema.settings, schema.settings.crashReports);
+      },
+      from32To33: (m, schema) async {
+        /// only the column's default moves to off, a saved flip stays
+        await m.alterTable(TableMigration(schema.settings));
       },
     ),
   );
