@@ -295,11 +295,11 @@ void main() {
         recordings: recordings,
         tones: tones,
         texts: texts,
-        flipStops: false,
+        flipStops: true,
         silentMinutes: 15,
       );
 
-      expect(channel.stopped, (flip: false, buttons: true));
+      expect(channel.stopped, (flip: true, buttons: true));
       final silence = channel.entries.where((entry) => entry['kind'] == 'silence').toList();
       expect(silence.map((entry) => entry['id']), alerts.map((alert) => silenceId(alert.id)));
       final first = alerts.first.at;

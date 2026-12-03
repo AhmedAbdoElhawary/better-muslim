@@ -43,7 +43,7 @@ object AdhanAlarms {
     fun setStops(context: Context, flip: Boolean, buttons: Boolean) =
         prefs(context).edit().putBoolean(KEY_FLIP, flip).putBoolean(KEY_BUTTONS, buttons).apply()
 
-    fun flipStops(context: Context) = prefs(context).getBoolean(KEY_FLIP, true)
+    fun flipStops(context: Context) = prefs(context).getBoolean(KEY_FLIP, false)
 
     fun buttonsStop(context: Context) = prefs(context).getBoolean(KEY_BUTTONS, true)
 

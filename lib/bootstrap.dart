@@ -4,6 +4,7 @@ import 'package:better_muslim/core/app/app.dart';
 import 'package:better_muslim/core/app/app_localizations.dart';
 import 'package:better_muslim/core/app/launch.dart';
 import 'package:better_muslim/core/audio/adhan_files.dart';
+import 'package:better_muslim/core/audio/media_session.dart';
 import 'package:better_muslim/core/clock/clock.dart';
 import 'package:better_muslim/core/database/app_database.dart';
 import 'package:better_muslim/core/flavor/design_scenario.dart';
@@ -107,13 +108,13 @@ Future<void> _boot(FlavorConfig config) async {
       ),
     ),
   );
-  if (!config.isDesignScenario) unawaited(settled.then((_) => _later(settings, recitation)));
+  if (!config.isDesignScenario) unawaited(settled.then((_) => _later(settings)));
 }
 
 /// what Home's first frame doesn't need
-Future<void> _later(AppSettings settings, AudioServiceRecitation? recitation) async {
+Future<void> _later(AppSettings settings) async {
   final l10n = await AppLocalizations.load(AppLocalizations.localeOf(settings.language));
-  await recitation?.start(channel: l10n.tr(StringsManager.tabQuran, const {}));
+  await MediaSession.instance.start(channel: l10n.tr(StringsManager.mediaChannel, const {}));
 
   /// keep, so every launch doesn't push the next run 12 hours away
   await Workmanager().initialize(callbackDispatcher);
