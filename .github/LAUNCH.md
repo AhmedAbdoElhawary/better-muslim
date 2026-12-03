@@ -20,14 +20,14 @@ My account is personal and newer than 13 Nov 2023, so production waits for a clo
 
 ## 2. The build
 
-1. `enhance` merges into `develop` with the `release: v1.0.1-dev.1` marker, the dev
+1. The work branch merges into `develop` with the `release: v1.0.2-dev.1` marker, the dev
    app reaches App Distribution.
 2. PR `develop` → `staging`. The integration journeys run there, the staging app reaches App
    Distribution.
-3. PR `staging` → `production`. CI tags `v1.0.1`, builds it through Shorebird, uploads the symbols
+3. PR `staging` → `production`. CI tags `v1.0.2`, builds it through Shorebird, uploads the symbols
    to Sentry, sends the production app to App Distribution and puts the `.aab` on the GitHub
    release.
-4. Download that `.aab` from the `v1.0.1` release. Play only ever gets this file, never a local
+4. Download that `.aab` from the `v1.0.2` release. Play only ever gets this file, never a local
    build.
 
 ## 3. Create the app
@@ -195,7 +195,7 @@ listing. None of it is in git (`store/` and `design_handoff_better_muslim/store/
 
 ## 9. Production
 
-- Release the same `v1.0.1` (or the newest closed test build) to production as a staged rollout:
+- Release the same `v1.0.2` (or the newest closed test build) to production as a staged rollout:
   20% first.
 - After a few days with no new crashes in Sentry, go to 100%.
 - Then check the Play link in More › Share opens the listing.
