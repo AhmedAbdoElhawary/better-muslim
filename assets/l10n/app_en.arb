@@ -1192,6 +1192,7 @@
   "downloadSurah": "Download surah",
   "surahDownloaded": "Downloaded",
   "downloads": "Downloads",
+  "mediaChannel": "Recitation and duas",
   "noDownloads": "No downloads yet",
   "noDownloadsBody": "Download a surah from the recitation sheet to listen with no internet.",
   "deleteDownloadTitle": "Delete this download?",
