@@ -24,6 +24,10 @@ abstract class ClipPlayer {
   /// end stops it early, the takbir preview is the full adhan's start
   Future<void> play(String asset, {Duration? start, Duration? end});
   Future<void> stop();
+  Future<void> pause();
+
+  /// on from where pause left it
+  Future<void> resume();
 
   /// a clip played to its end
   Stream<void> get ended;
@@ -49,6 +53,12 @@ class JustAudioClipPlayer implements ClipPlayer {
 
   @override
   Future<void> stop() => _player.stop();
+
+  @override
+  Future<void> pause() => _player.pause();
+
+  @override
+  Future<void> resume() async => unawaited(_player.play());
 
   @override
   Stream<void> get ended => _player.processingStateStream

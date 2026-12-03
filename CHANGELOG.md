@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.2]
+
+- Playing a dua now shows a notification with play and pause
+- The download notification goes away once the download is done
+- Turning the phone over to stop the adhan is now off on a new install, you can turn it on in
+  Adhan and reminders
+- The Qibla icon on Home is now an arrow, so you can tell which way it points
+- Home shows one verse for the whole day
+
 ## [1.0.1]
 
 - The adhan screen now has your theme's sky and colors, with the sun in the middle and the progress

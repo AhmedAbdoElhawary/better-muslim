@@ -77,6 +77,8 @@ class FakeClipPlayer implements ClipPlayer {
   final starts = <Duration?>[];
   final ends = <Duration?>[];
   int stops = 0;
+  int pauses = 0;
+  int resumes = 0;
   final _ended = StreamController<void>.broadcast();
 
   @override
@@ -88,6 +90,12 @@ class FakeClipPlayer implements ClipPlayer {
 
   @override
   Future<void> stop() async => stops++;
+
+  @override
+  Future<void> pause() async => pauses++;
+
+  @override
+  Future<void> resume() async => resumes++;
 
   @override
   Stream<void> get ended => _ended.stream;

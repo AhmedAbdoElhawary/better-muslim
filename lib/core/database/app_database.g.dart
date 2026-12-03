@@ -648,7 +648,7 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, AppSettings
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
     defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("adhan_flip_stops" IN (0, 1))'),
-    defaultValue: const Constant(true),
+    defaultValue: const Constant(false),
   );
   static const VerificationMeta _adhanButtonsStopMeta = const VerificationMeta('adhanButtonsStop');
   @override

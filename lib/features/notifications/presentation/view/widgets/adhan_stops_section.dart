@@ -35,7 +35,7 @@ class _FlipRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final on = ref.watch(
-      settingsProvider.select((settings) => settings.value?.adhanFlipStops ?? true),
+      settingsProvider.select((settings) => settings.value?.adhanFlipStops ?? false),
     );
     return ToggleRow(
       title: StringsManager.flipStopsAdhan,

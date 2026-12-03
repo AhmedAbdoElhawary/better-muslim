@@ -745,6 +745,7 @@
   "downloadSurah": "تنزيل السورة",
   "surahDownloaded": "تم التنزيل",
   "downloads": "التنزيلات",
+  "mediaChannel": "التلاوة والأدعية",
   "noDownloads": "لا توجد تنزيلات بعد",
   "noDownloadsBody": "نزّل سورة من شاشة التلاوة لتستمع إليها دون إنترنت.",
   "deleteDownloadTitle": "حذف هذا التنزيل؟",
