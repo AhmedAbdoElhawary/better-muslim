@@ -29,9 +29,7 @@ Why: every feature can change or be deleted without touching the others.
   themes, `BmText`, `BmSpace`, `BmRadius`, `BmSize`, `BmMotion`, `BmHaptics`, `BmIcon`). The app
   reads them only through my api.
 - Colors MUST come from `context.getColor(ThemeEnum.x)`. Never `Colors.x`, `Color(0x..)` or
-  `context.bm` in features. The one exception is an always dark surface the handoff gives its own
-  colors (the adhan screen): its literals live in one file on the allow list of
-  `test/architecture_test.dart`.
+  `context.bm` in features. The adhan screen too: it takes the theme's sky and colors like Home.
 - The home widgets and the live countdown are not always dark. Their colors are the theme's, sent
   in the surface data for light and dark, and the Swift and Kotlin code holds none.
 - Text MUST go through `LightText`, `RegularText`, `MediumText`, `SemiBoldText`, `BoldText`.
@@ -198,4 +196,4 @@ Why: a prayer app has to work on a plane, abroad without data, and cost nothing 
 - Every milestone and every speckit plan is checked against these principles before it's called
   done. A break needs my approval and a line in the reply saying why.
 
-**Version**: 5.4.0 | **Ratified**: 2026-10-16 | **Last Amended**: 2026-11-11
+**Version**: 6.0.0 | **Ratified**: 2026-10-16 | **Last Amended**: 2026-12-02

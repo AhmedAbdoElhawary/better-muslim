@@ -78,3 +78,6 @@ app.*.map.json
 # tanzil and qul downloads for tool/quran/build_quran.dart
 /tool/quran/.cache/
 /promots/
+
+# store graphics, uploaded by hand
+/store/

@@ -9,14 +9,8 @@ const _adaptive = 'lib/core/widgets/adaptive/';
 /// the handoff's sky painter draws white stars and exact geometry from the mockup
 const _skyPainter = 'lib/features/home/view/widgets/sky_header_painter.dart';
 
-/// the adhan screen is always dark, 4.03 gives its own literal colors
-const _adhanColors = 'lib/features/notifications/presentation/view/adhan_colors.dart';
-
 /// the share card's fixed backgrounds look the same in every theme
 const _shareColors = 'lib/core/widgets/share/share_options.dart';
-
-/// the adhan screen keeps emerald's sky in every theme (TOKENS.md)
-const _adhanSky = 'lib/features/notifications/presentation/view/widgets/adhan_sky.dart';
 
 /// the widgets and the live countdown, their colors come in surfaces.json
 const _surfaceFolders = [
@@ -65,7 +59,7 @@ final _rules = [
   _Rule(
     'colors come from context.getColor(ThemeEnum.x)',
     RegExp(r'\bColors\.|\bColor\(0x|\bColor\.from(ARGB|RGBO)\('),
-    allowedIn: [_theme, _skyPainter, _adhanColors, _shareColors],
+    allowedIn: [_theme, _skyPainter, _shareColors],
   ),
   _Rule(
     'ColorManager is read only by the theme files',
@@ -106,9 +100,9 @@ final _rules = [
     allowedIn: [_appRoot],
   ),
   _Rule(
-    "the live sky is the theme's, themeSky(id), only the adhan screen keeps emerald's",
+    "the live sky is the theme's, themeSky(id)",
     RegExp(r'\bbmSkyQiyamEmerald\b'),
-    allowedIn: [_theme, _adhanSky],
+    allowedIn: [_theme],
   ),
 
   /// buildModalBarrier and buildPage are the route's own overrides

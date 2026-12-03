@@ -46,7 +46,7 @@ void main() {
 
   setUp(() {
     scheduler = FakeScheduler();
-    player = FakePlayer();
+    player = FakePlayer(idle: true);
     muteAdhanChannel();
   });
 
@@ -154,6 +154,21 @@ void main() {
 
     expect(find.byType(AdhanPage), findsNothing);
     expect(player.played, isEmpty);
+    await unmount(tester);
+  });
+
+  testWidgets('an adhan already playing when the app comes to the front opens its screen once', (
+    tester,
+  ) async {
+    player = FakePlayer();
+    await pumpBoot(tester, maghrib().add(const Duration(minutes: 5)));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(AdhanPage), findsOneWidget);
+
+    backToFront(tester);
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.byType(AdhanPage), findsOneWidget);
     await unmount(tester);
   });
 

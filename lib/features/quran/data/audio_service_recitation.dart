@@ -9,7 +9,9 @@ import 'package:better_muslim/core/quran/ayah_key.dart';
 import 'package:better_muslim/core/quran/recitation_files.dart';
 import 'package:better_muslim/core/settings/quran.dart';
 import 'package:better_muslim/features/quran/domain/recitation.dart';
+import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:path_provider/path_provider.dart';
 
 /// the recitation on its own player, in the background and on the lock screen (research R10, R11).
 /// the playlist grows as the files come in, so repeats and ayah changes stay gapless
@@ -21,14 +23,26 @@ class AudioServiceRecitation implements Recitation {
 
   /// once, from the app's own run, never a background engine. after the cold open's first frame,
   /// the handler keeps what was published before and hands it over
-  Future<void> start({required String channel}) => AudioService.init(
-    builder: () => _handler,
-    config: AudioServiceConfig(
-      androidNotificationChannelId: 'com.elhawary.bettermuslim.recitation',
-      androidNotificationChannelName: channel,
-      androidNotificationIcon: 'drawable/ic_notification',
-    ),
-  );
+  Future<void> start({required String channel}) async {
+    await AudioService.init(
+      builder: () => _handler,
+      config: AudioServiceConfig(
+        androidNotificationChannelId: 'com.elhawary.bettermuslim.recitation',
+        androidNotificationChannelName: channel,
+        androidNotificationIcon: 'drawable/ic_notification',
+      ),
+    );
+    _handler.art = await _artwork();
+  }
+
+  /// audio_service reads artwork only from a file or the web. written every run, so a new icon
+  /// replaces the old one
+  static Future<Uri> _artwork() async {
+    final data = await rootBundle.load('assets/app_icon/png/play_store_512.png');
+    final file = File('${(await getApplicationSupportDirectory()).path}/recitation_art.png');
+    await file.writeAsBytes(data.buffer.asUint8List(), flush: true);
+    return file.uri;
+  }
 
   final RecitationFiles _files;
   final _player = AudioPlayer();
@@ -475,12 +489,20 @@ class _Handler extends BaseAudioHandler {
 
   final AudioServiceRecitation _recitation;
 
+  /// the app icon beside the surah and the reciter
+  Uri? art;
+
   void publish(RecitationState state, MediaText? media) {
     final ayah = state.ayah;
     final id = '${state.reciter.name}/$ayah';
     if (media != null && ayah != null && mediaItem.value?.id != id) {
       mediaItem.add(
-        MediaItem(id: id, title: media.title(readAyah(ayah)), artist: media.artist(state.reciter)),
+        MediaItem(
+          id: id,
+          title: media.title(readAyah(ayah)),
+          artist: media.artist(state.reciter),
+          artUri: art,
+        ),
       );
     }
     final playing = state.status == RecitationStatus.playing;

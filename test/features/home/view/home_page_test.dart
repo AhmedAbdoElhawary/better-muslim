@@ -10,6 +10,7 @@ import 'package:better_muslim/core/quran/quran_assets.dart';
 import 'package:better_muslim/core/resources/design/bm_icons.dart';
 import 'package:better_muslim/core/resources/dimensions_manager.dart';
 import 'package:better_muslim/core/router/app_router.dart';
+import 'package:better_muslim/core/settings/quran.dart';
 import 'package:better_muslim/core/settings/settings.dart';
 import 'package:better_muslim/core/widgets/adaptive/text/adaptive_text.dart';
 import 'package:better_muslim/core/widgets/compact_app_bar.dart';
@@ -487,7 +488,7 @@ void main() {
       final verse = containerOf(tester).read(verseOfDayProvider).value!;
 
       expect(find.text('${verse.surah.en} ${verse.key.surah}:${verse.key.ayah}'), findsOneWidget);
-      expect(find.text(verse.text), findsOneWidget);
+      expect(find.text(QuranFont.amiri.drawn(verse.text)), findsOneWidget);
       expect(find.text(verse.translation), findsOneWidget);
       expect(find.text('Continue reading'), findsOneWidget);
       expect(find.text('Al-Fatiha · ayah 3 of 7'), findsOneWidget);
@@ -531,7 +532,7 @@ void main() {
       await pumpHome(tester, await designOverrides(), locale: const Locale('ar'));
       final verse = containerOf(tester).read(verseOfDayProvider).value!;
 
-      expect(find.text(verse.text), findsOneWidget);
+      expect(find.text(QuranFont.amiri.drawn(verse.text)), findsOneWidget);
       expect(find.text(verse.translation), findsNothing);
       expect(find.text('متابعة القراءة'), findsOneWidget);
       expect(find.text('أذكار المساء'), findsNothing);

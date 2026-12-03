@@ -13,21 +13,21 @@ My account is personal and newer than 13 Nov 2023, so production waits for a clo
 - [x] The privacy policy is approved and live at
       `https://ahmedabdoelhawary.github.io/better-muslim-content/privacy/`, and the row in More ›
       About opens it.
-- [ ] Sentry project: Settings › Security & Privacy › "Prevent Storing of IP Addresses" is on, and an
-      alert emails me on a new issue.
-- [ ] Screenshots and the feature graphic are redone for Android, see "Graphics" in
-      `design_handoff_better_muslim/store/LISTING.md`, and the slots in "Graphics" below.
+- [ ] Sentry project: Settings › Security & Privacy › "Prevent Storing of IP Addresses" is on. The
+      privacy policy says it is.
+- [x] Sentry alert "Email me on every new production issue" is on.
+- [x] Screenshots and the feature graphic are done for Android, in `store/`.
 
 ## 2. The build
 
-1. `feature/release-prep` merges into `develop` with the `release: v1.0.0-dev.6` marker, the dev
+1. `enhance` merges into `develop` with the `release: v1.0.1-dev.1` marker, the dev
    app reaches App Distribution.
 2. PR `develop` → `staging`. The integration journeys run there, the staging app reaches App
    Distribution.
-3. PR `staging` → `production`. CI tags `v1.0.0`, builds it through Shorebird, uploads the symbols
+3. PR `staging` → `production`. CI tags `v1.0.1`, builds it through Shorebird, uploads the symbols
    to Sentry, sends the production app to App Distribution and puts the `.aab` on the GitHub
    release.
-4. Download that `.aab` from the `v1.0.0` release. Play only ever gets this file, never a local
+4. Download that `.aab` from the `v1.0.1` release. Play only ever gets this file, never a local
    build.
 
 ## 3. Create the app
@@ -163,13 +163,13 @@ English under the default language and Arabic under the Arabic translation.
 ### Graphics
 
 Everything below goes straight into Play Console › Grow users › Store presence › Main store
-listing. None of it is in git (`design_handoff_better_muslim/store/` is ignored).
+listing. None of it is in git (`store/` and `design_handoff_better_muslim/store/` are ignored).
 
 | Slot | Size | English | Arabic |
 | --- | --- | --- | --- |
 | App icon | 512 × 512 PNG | `assets/app_icon/png/play_store_512.png` | same |
-| Feature graphic | 1024 × 500, no transparency | `[ ] my file` | `[ ] my file` |
-| Phone screenshots, 2 to 8 | 1080 × 2160 | `[ ] 1` `[ ] 2` `[ ] 3` `[ ] 4` `[ ] 5` `[ ] 6` | `[ ] 1` `[ ] 2` `[ ] 3` `[ ] 4` `[ ] 5` `[ ] 6` |
+| Feature graphic | 1024 × 500, no transparency | `store/feature-graphic-1024x500.png` | same |
+| Phone screenshots, 2 to 8 | 2160 × 3840 | `store/01` to `08`, in order | same Arabic set until an English one exists |
 | 7-inch and 10-inch tablet | optional | skip, the app has no tablet layout yet | skip |
 
 ## 7. Internal test
@@ -194,7 +194,7 @@ listing. None of it is in git (`design_handoff_better_muslim/store/` is ignored)
 
 ## 9. Production
 
-- Release the same `v1.0.0` (or the newest closed test build) to production as a staged rollout:
+- Release the same `v1.0.1` (or the newest closed test build) to production as a staged rollout:
   20% first.
 - After a few days with no new crashes in Sentry, go to 100%.
 - Then check the Play link in More › Share opens the listing.
