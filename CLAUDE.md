@@ -87,6 +87,9 @@ From the spec to the code:
     in the middle with the progress under it, the screen on coming back while an adhan plays, the
     app icon on the media notifications, a minus on the Android countdown, the welcome's stars on
     every sky. **Built, waiting for my review.**
+16. Download, dua and flip edits (2026-12-03): the download notification goes at 100%, a dua shows
+    a media notification with play and pause through one media session in `core/audio/`, flip
+    stops the adhan is off for new installs. **Built, waiting for my review.**
 
 ## Run
 
