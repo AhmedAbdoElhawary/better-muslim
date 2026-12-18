@@ -8,11 +8,14 @@ import android.content.Intent
 // zone changed
 class SurfacesReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        when (intent.action) {
-            SurfaceTicks.ACTION_START -> CountdownNotification.clearPrayer(context)
-            else -> PrayerWidget.refresh(context)
+        val action = intent.action
+        SurfaceThread.run(this) {
+            when (action) {
+                SurfaceTicks.ACTION_START -> CountdownNotification.clearPrayer(context)
+                else -> PrayerWidget.refresh(context)
+            }
+            CountdownNotification.sync(context, alert = action == SurfaceTicks.ACTION_START)
+            SurfaceTicks.arm(context)
         }
-        CountdownNotification.sync(context, alert = intent.action == SurfaceTicks.ACTION_START)
-        SurfaceTicks.arm(context)
     }
 }
