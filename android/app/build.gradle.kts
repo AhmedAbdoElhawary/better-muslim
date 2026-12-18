@@ -5,6 +5,7 @@ plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    id("io.sentry.android.gradle")
 }
 
 val keystoreProperties = Properties()
@@ -19,6 +20,11 @@ android {
     // flutter_local_notifications and androidx.core 1.19 need 37, flutter's default is 36
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
+
+    // the widget and the countdown read fonts from the apk, a deflated one is inflated on every load
+    androidResources {
+        noCompress += listOf("ttf", "otf")
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -99,6 +105,18 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+// only the r8 mapping, so java stack traces have real names. the token is only in CI's production
+// build, without it nothing is added or uploaded
+sentry {
+    val upload = !System.getenv("SENTRY_AUTH_TOKEN").isNullOrEmpty()
+    includeProguardMapping.set(upload)
+    autoUploadProguardMapping.set(upload)
+    // sentry_flutter brings the sdk
+    autoInstallation.enabled.set(false)
+    tracingInstrumentation.enabled.set(false)
+    telemetry.set(false)
 }
 
 dependencies {
