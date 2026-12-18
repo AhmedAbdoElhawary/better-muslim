@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.3]
+
+- The widgets and the countdown notification on Android update in the background, so the app no
+  longer freezes or shows "isn't responding" while they redraw
+
 ## [1.0.2]
 
 - Playing a dua now shows a notification with play and pause
