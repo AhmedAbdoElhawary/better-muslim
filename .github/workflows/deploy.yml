@@ -222,6 +222,12 @@ jobs:
       # the latest stable, a Flutter the verify job never tested. keep it equal to the one above.
       - name: Build release bundle (Shorebird — production)
         if: needs.resolve.outputs.is_production == 'true'
+        # the sentry gradle plugin uploads the R8 mapping during the build, the same values as the symbols step below
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG || secrets.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT || secrets.SENTRY_PROJECT }}
+          SENTRY_URL: ${{ vars.SENTRY_URL || secrets.SENTRY_URL || 'https://de.sentry.io/' }}
         run: |
           shorebird release android \
             --artifact aab \
