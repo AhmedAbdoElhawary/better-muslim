@@ -55,7 +55,8 @@ jobs:
         run: flutter pub get
 
       # an idle gradle daemon next to the emulator got it killed
-      # swap on /mnt, the root disk has no room left for it
+      # swap on /mnt, the root disk has no room left for it. the emulator needs 7.4 GB free there too
+      # and the runner disk is 72 GB now, not 145
       - name: Smaller Gradle heap and swap
         if: steps.find.outputs.found == 'true'
         run: |
@@ -65,6 +66,10 @@ jobs:
             echo "org.gradle.daemon=false"
             echo "kotlin.compiler.execution.strategy=in-process"
           } >> ~/.gradle/gradle.properties
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost \
+            /usr/share/swift /usr/local/share/powershell /opt/microsoft /opt/google /opt/az \
+            /opt/hostedtoolcache/CodeQL /opt/hostedtoolcache/go /opt/hostedtoolcache/PyPy
+          sudo docker image prune -af > /dev/null
           sudo fallocate -l 8G /mnt/swapfile2
           sudo chmod 600 /mnt/swapfile2
           sudo mkswap /mnt/swapfile2

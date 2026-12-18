@@ -22,16 +22,20 @@ import kotlin.math.max
 // entry. this one is the medium, the two below the small and the large
 open class PrayerWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
-        draw(context, manager, ids)
-        SurfaceTicks.arm(context)
+        SurfaceThread.run(this) {
+            draw(context, manager, ids)
+            SurfaceTicks.arm(context)
+        }
     }
 
     override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: Bundle) {
-        draw(context, manager, intArrayOf(id))
+        SurfaceThread.run(this) { draw(context, manager, intArrayOf(id)) }
     }
 
     // the tick stays only while a countdown shows
-    override fun onDisabled(context: Context) = SurfaceTicks.arm(context)
+    override fun onDisabled(context: Context) {
+        SurfaceThread.run(this) { SurfaceTicks.arm(context) }
+    }
 
     private class Provider(val type: Class<out PrayerWidget>, val kind: Kind, val width: Float, val height: Float)
 
