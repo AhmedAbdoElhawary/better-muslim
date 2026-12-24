@@ -1,0 +1,39 @@
+name: Correction
+description: A mistake in the Quran, a translation, tafsir, azkar, duas or prayer times
+title: "Correction: "
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where is it?
+      options:
+        - Quran text
+        - Recitation
+        - Translation or tafsir
+        - Azkar or duas
+        - Prayer times
+        - Hijri date
+        - Qibla
+        - App text, Arabic or English
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Exact place
+      description: The surah and ayah, the dua's name, or the city, date and calculation method.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What is wrong, and what should it be?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A book, a Mushaf page or an official timetable I can check it against.
+    validations:
+      required: true
