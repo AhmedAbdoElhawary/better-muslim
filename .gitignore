@@ -81,3 +81,6 @@ app.*.map.json
 
 # store graphics, uploaded by hand
 /store/
+
+# line counts from the VS Code Counter extension
+.VSCodeCounter/
