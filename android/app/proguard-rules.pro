@@ -14,6 +14,9 @@
 -keep class io.sentry.** { *; }
 -keepattributes SourceFile,LineNumberTable
 
+# r8 merged it into the adhan alarms' class, so play saw the boot receiver start a dataSync service
+-keep class com.elhawary.bettermuslim.DownloadService$Companion { *; }
+
 # kotlin coroutines internals are reached reflectively
 -keepclassmembers class kotlinx.coroutines.** { volatile <fields>; }
 -dontwarn kotlinx.coroutines.**
