@@ -9,6 +9,7 @@ import 'package:better_muslim/core/router/app_router.dart';
 import 'package:better_muslim/core/settings/onboarding.dart';
 import 'package:better_muslim/features/quran/presentation/providers/saved_providers.dart';
 import 'package:better_muslim/features/quran/presentation/view/reader_page.dart';
+import 'package:better_muslim/features/quran/presentation/view/saved_page.dart';
 import 'package:better_muslim/features/quran/presentation/view/widgets/ayah_sheet.dart';
 import 'package:better_muslim/features/quran/presentation/view/widgets/continue_card.dart';
 import 'package:better_muslim/features/quran/presentation/view/widgets/mushaf_page_view.dart';
@@ -94,16 +95,18 @@ void main() {
       (page) => page.washBounds(const AyahKey(1, 5)) != null,
     );
 
-    /// the ci emulator can drop the first tap while the page still opens
+    /// the ci emulator can drop the first press while the page still opens
     for (var i = 0; i < 3 && find.byType(AyahSheet).evaluate().isEmpty; i++) {
-      await tester.tapAt(page.localToGlobal(page.washBounds(const AyahKey(1, 5))!.center));
+      await tester.longPressAt(page.localToGlobal(page.washBounds(const AyahKey(1, 5))!.center));
       await settle(tester);
     }
     await waitFor(tester, find.byType(AyahSheet));
 
     await tap(tester, find.text('Bookmark'));
-    await waitFor(tester, find.text('Note'));
-    await tap(tester, find.text('Note'));
+    await waitFor(tester, find.text('Bookmarks').hitTestable());
+    await tap(tester, find.text('Bookmarks').hitTestable());
+    await waitFor(tester, find.text('Note').hitTestable());
+    await tap(tester, find.text('Note').hitTestable());
     await tap(tester, find.text('Add note'));
     await tester.enterText(find.byType(TextField), 'Ask for help, then act.');
     await settle(tester);
@@ -113,7 +116,7 @@ void main() {
     await tap(
       tester,
       find.descendant(
-        of: find.byType(AyahSheet),
+        of: find.byType(StudySheet),
         matching: find.byWidgetPredicate((w) => w is Semantics && w.properties.label == 'Close'),
       ),
     );
@@ -143,6 +146,8 @@ void main() {
     );
 
     container.read(routerProvider).push(Routes.quranSaved);
+    await waitFor(tester, find.byType(BookmarkRow));
+    await tap(tester, find.descendant(of: find.byType(SavedPage), matching: find.text('Notes')));
     await waitFor(tester, find.text('Ask for help, then act.'));
     expect(container.read(ayahBookmarkProvider(const AyahKey(1, 5))), isNotNull);
     expect(container.read(noteProvider(const AyahKey(1, 5)))?.text, 'Ask for help, then act.');

@@ -21,13 +21,18 @@ object ClipPlayer {
         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
         .build()
 
+    // nothing else holds the player, the gc took it mid clip and its broadcast never finished
+    private val playing = mutableSetOf<MediaPlayer>()
+
     fun play(context: Context, clip: String, done: () -> Unit) {
         val audio = context.getSystemService(AudioManager::class.java)
         val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
             .setAudioAttributes(attributes)
             .build()
         val player = MediaPlayer()
+        playing.add(player)
         val finish = {
+            playing.remove(player)
             player.release()
             audio.abandonAudioFocusRequest(focus)
             done()

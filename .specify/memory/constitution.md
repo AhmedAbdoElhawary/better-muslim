@@ -156,8 +156,7 @@ Why: a prayer app has to work on a plane, abroad without data, and cost nothing 
 - Domain packages, each added in its milestone: adhan_dart (not adhan, which stopped in 2023),
   hijri, geolocator, flutter_local_notifications, timezone, flutter_timezone, just_audio,
   audio_session, audio_service (the recitation in the background and on the lock screen),
-  workmanager (the background top-up), share_plus (the share sheet for the dua card), animations
-  (the container transform).
+  workmanager (the background top-up), share_plus (the share sheet for the dua card).
 - The compass is the app's own `better_muslim/compass` channel, true north from the World Magnetic
   Model in Dart.
 - Native code that has to run in every Flutter engine (the app's, a background task's, a headless
@@ -196,4 +195,4 @@ Why: a prayer app has to work on a plane, abroad without data, and cost nothing 
 - Every milestone and every speckit plan is checked against these principles before it's called
   done. A break needs my approval and a line in the reply saying why.
 
-**Version**: 6.0.0 | **Ratified**: 2026-10-16 | **Last Amended**: 2026-12-02
+**Version**: 6.0.1 | **Ratified**: 2026-10-16 | **Last Amended**: 2026-12-24
