@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.4]
+
+- The reminder before each prayer plays its sound to the end on Android, and the app no longer
+  stops in the background after it
+
 ## [1.0.3]
 
 - The widgets and the countdown notification on Android update in the background, so the app no

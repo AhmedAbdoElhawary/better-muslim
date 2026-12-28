@@ -73,7 +73,7 @@ void main() {
     await settle(tester);
 
     await tap(tester, find.text('More'));
-    await waitFor(tester, find.text('Qiyam Emerald'));
+    await waitFor(tester, find.text('Moonlight'));
 
     await tap(tester, find.text('Theme'));
     await tap(tester, find.text('Iznik'));
@@ -87,7 +87,7 @@ void main() {
     expect(Theme.of(tester.element(find.text('Light and dark'))).brightness, Brightness.light);
     expect((await db.select(db.settings).getSingle()).themeMode, BmThemeMode.light);
 
-    await tap(tester, find.text('Hijri calendar'));
+    await tap(tester, find.text('Calendar'));
     await waitFor(tester, find.text('Jumada I 1448'));
     for (var i = 0; i < 4; i++) {
       await tap(tester, find.bySemanticsLabel('Next month'));
