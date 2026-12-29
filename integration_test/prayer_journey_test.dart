@@ -39,6 +39,14 @@ void main() {
     }
   }
 
+  /// the store answers on a real clock, so wait for what should show
+  Future<void> waitFor(WidgetTester tester, Finder finder) async {
+    for (var i = 0; i < 50 && finder.evaluate().isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(finder, findsWidgets);
+  }
+
   Future<void> tap(WidgetTester tester, Finder finder) async {
     await tester.tap(finder);
     await settle(tester);
@@ -81,7 +89,12 @@ void main() {
     await tap(tester, cell(tuesday));
     await tap(tester, row(Prayer.isha, 'In qada'));
     await tap(tester, row(Prayer.isha, 'Add to qada'));
-    await tap(tester, find.text('I prayed it'));
+    await tester.tap(find.text('I prayed it'));
+
+    /// tuesday's fifth, any tap dismisses it. it ends by itself in 2.8 s, a slow emulator settles later
+    await waitFor(tester, find.byType(DayComplete));
+    await tap(tester, find.byType(DayComplete));
+    expect(find.byType(DayComplete), findsNothing);
     expect(row(Prayer.isha, 'Prayed'), findsOneWidget);
     expect(
       tester
@@ -89,11 +102,6 @@ void main() {
           .prayed,
       hasLength(5),
     );
-
-    /// tuesday's fifth, any tap dismisses it
-    expect(find.byType(DayComplete), findsOneWidget);
-    await tap(tester, find.byType(DayComplete));
-    expect(find.byType(DayComplete), findsNothing);
 
     await tap(tester, find.byType(SummaryCard));
     expect(find.byType(QadaPage), findsOneWidget);
