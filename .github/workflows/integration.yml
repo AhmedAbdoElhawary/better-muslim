@@ -62,7 +62,8 @@ jobs:
         run: |
           mkdir -p ~/.gradle
           {
-            echo "org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=768m"
+            echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g"
+            echo "org.gradle.workers.max=2"
             echo "org.gradle.daemon=false"
             echo "kotlin.compiler.execution.strategy=in-process"
           } >> ~/.gradle/gradle.properties
@@ -75,6 +76,20 @@ jobs:
           sudo mkswap /mnt/swapfile2
           sudo swapon /mnt/swapfile2
           free -h && df -h / /mnt
+
+      # flutter picks opengl on an emulator, and the ci emulator crashes on it at random
+      - name: Draw with Vulkan
+        if: steps.find.outputs.found == 'true'
+        run: |
+          cat > android/app/src/dev/AndroidManifest.xml <<'XML'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <application>
+                  <meta-data
+                      android:name="io.flutter.embedding.android.ImpellerBackend"
+                      android:value="vulkan"/>
+              </application>
+          </manifest>
+          XML
 
       # the first build fetches the ndk for 11 minutes, more than a journey's 6 minute cap
       - name: Build once
@@ -95,6 +110,8 @@ jobs:
         with:
           api-level: 34
           arch: x86_64
+          # the default screen is 320x640, too small for the prayer journey
+          profile: pixel_6
           ram-size: 2048M
           cores: 2
           script: tool/integration_test.sh
