@@ -13,7 +13,7 @@ jobs:
   journeys:
     name: Integration Journeys
     runs-on: ubuntu-latest
-    # a hung journey once held the runner for 4 hours, a full run takes about 50 minutes
+    # a hung journey once held the runner for 4 hours, a full run takes about 25 minutes
     timeout-minutes: 90
 
     steps:
@@ -112,6 +112,8 @@ jobs:
           arch: x86_64
           # the default screen is 320x640, too small for the prayer journey
           profile: pixel_6
+          # with animations off flutter cuts them to a twentieth, the day complete is gone before the check
+          disable-animations: false
           ram-size: 2048M
           cores: 2
           script: tool/integration_test.sh
